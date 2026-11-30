@@ -141,7 +141,8 @@ jobs:
     permissions:
       contents: read
     env:
-      INTERNAL_API_SECRET: ${{ secrets.INTERNAL_API_SECRET }}
+      GH_APP_ID: ${{ vars.GH_APP_ID }}
+      GH_APP_PRIVATE_KEY: ${{ secrets.GH_APP_PRIVATE_KEY }}
       GH_APP_WEBHOOK_SECRET: ${{ secrets.GH_APP_WEBHOOK_SECRET }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
