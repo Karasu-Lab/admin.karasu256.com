@@ -12,7 +12,7 @@ import { GithubWebhookSignature } from './webhook-signature';
 import { WebhookSecrets } from './webhook-secret';
 
 export function webhookErrorSchema() {
-  return z.enum(['webhook_not_configured', 'invalid_signature', 'invalid_payload', 'payload_too_large']);
+  return z.enum(['webhook_not_configured', 'invalid_signature', 'invalid_payload', 'payload_too_large', 'auth_lookup_failed']);
 }
 
 export function webhookIgnoredReasonSchema() {
@@ -32,6 +32,7 @@ export class GithubWebhookHandler {
   deliveryRetentionMs = 7 * 24 * 60 * 60 * 1000;
   deliveryKeyPrefix = 'github-delivery';
   serverErrorStatus = 500;
+  unavailableStatus = 503;
   zeroSha = '0'.repeat(40);
   signature = new GithubWebhookSignature();
   secrets = new WebhookSecrets();
@@ -93,11 +94,21 @@ export class GithubWebhookHandler {
     if (push.ref !== `refs/heads/${defaultBranch}`) return this.ignore(this.ignored.not_default_branch);
     if (push.after === this.zeroSha) return this.ignore(this.ignored.branch_deleted);
 
-    const decision = await evaluatePushWebhook({
-      installationId: push.installation.id,
-      repositoryFullName: push.repository.full_name,
-      afterSha: push.after,
-    });
+    let decision;
+    try {
+      decision = await evaluatePushWebhook({
+        installationId: push.installation.id,
+        repositoryFullName: push.repository.full_name,
+        afterSha: push.after,
+      });
+    } catch (caught) {
+      log(
+        'github_webhook_failed',
+        { reason: this.errors.auth_lookup_failed, deliveryId: context.deliveryId, repositoryFullName: push.repository.full_name, message: this.messageOf(caught) },
+        'error'
+      );
+      return this.error(this.errors.auth_lookup_failed, this.unavailableStatus);
+    }
     if (context.routedOrganizationId && decision.organizationId && decision.organizationId !== context.routedOrganizationId) {
       return this.rejectTenantMismatch({
         deliveryId: context.deliveryId,
