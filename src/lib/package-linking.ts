@@ -2,12 +2,7 @@ import 'server-only';
 import { z } from 'zod';
 import { log } from '@karasu-lab/utils/server';
 import { getInstallationToken, getTenantOverview, linkTenantPackage, unlinkTenantPackage } from './api-auth';
-import {
-  commitContents,
-  createBotPullRequest,
-  dispatchRepositoryEvent,
-  listTenantRepositories,
-} from './git-api';
+import { commitContents, createBotPullRequest, dispatchRepositoryEvent, listTenantRepositories } from './git-api';
 import { GithubContents } from './github-contents';
 import { GithubIdentifiers } from './github-identifiers';
 import { getTenantNpmRepository, type TenantNpmRepository } from './npm-repository';
@@ -18,7 +13,10 @@ import { tenantLinkedPackageSchema, type TenantOverview } from './tenants';
 
 export function packageManifestSchema() {
   return z.looseObject({
-    versionNaming: z.object({ pattern: z.string().optional().catch(undefined) }).optional().catch(undefined),
+    versionNaming: z
+      .object({ pattern: z.string().optional().catch(undefined) })
+      .optional()
+      .catch(undefined),
   });
 }
 
@@ -88,19 +86,14 @@ export class PackageLinking {
     if (repository.private) {
       throw new Error(`Repository ${repository.fullName} is private and cannot be linked`);
     }
-    if (
-      repository.fullName === npmRepository.npmRepositoryFullName ||
-      repository.fullName === npmRepository.workflowTemplateRepositoryFullName
-    ) {
+    if (repository.fullName === npmRepository.npmRepositoryFullName || repository.fullName === npmRepository.workflowTemplateRepositoryFullName) {
       throw new Error('setup_repository_cannot_be_linked');
     }
     this.identifiers.assertRepositoryFullName(repository.fullName);
     this.identifiers.assertBranchName(repository.defaultBranch);
 
     const { token } = await getInstallationToken(organizationId);
-    const parsedManifest = packageManifestSchema().safeParse(
-      await this.contents.readJson(token, repository.fullName, this.manifestPath)
-    );
+    const parsedManifest = packageManifestSchema().safeParse(await this.contents.readJson(token, repository.fullName, this.manifestPath));
     if (!parsedManifest.success) throw new Error('package_json_not_found');
     const pattern = versionNamingPattern(parsedManifest.data);
 
@@ -194,9 +187,7 @@ export class PackageLinking {
         const repository = byFullName.get(submodule.repositoryFullName);
         if (!repository || repository.private) continue;
         try {
-          const manifest = packageManifestSchema().safeParse(
-            await this.contents.readJson(token, repository.fullName, this.manifestPath)
-          );
+          const manifest = packageManifestSchema().safeParse(await this.contents.readJson(token, repository.fullName, this.manifestPath));
           await linkTenantPackage(organizationId, {
             userId,
             repositoryId: repository.id,
@@ -215,11 +206,7 @@ export class PackageLinking {
       }
       return registered ? await getTenantOverview(organizationId, userId) : overview;
     } catch (caught) {
-      log(
-        'linked_package_reconcile_failed',
-        { organizationId, message: caught instanceof Error ? caught.message : String(caught) },
-        'error'
-      );
+      log('linked_package_reconcile_failed', { organizationId, message: caught instanceof Error ? caught.message : String(caught) }, 'error');
       return overview;
     }
   }

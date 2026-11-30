@@ -3,18 +3,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import {
-  Badge,
-  Button,
-  Dialog,
-  DialogBackdrop,
-  DialogPopup,
-  DialogPortal,
-  DialogTitle,
-  Spinner,
-  toast,
-} from '@karasu-lab/ui';
-import { ArrowRight, Bot, Package, Plus, Trash2 } from 'lucide-react';
+import { Badge, Button, Dialog, DialogBackdrop, DialogPopup, DialogPortal, DialogTitle, Spinner, toast } from '@karasu-lab/ui';
+import { ArrowRight, Bot, Package, Plus, Trash2, TriangleAlert } from 'lucide-react';
 import { getTenantSettingsDataAction } from '@/app/actions/dashboard';
 import { getGithubAppInstallUrlAction, uninstallBotAction } from '@/app/actions/tenant';
 import type { TenantSettingsData } from '@/lib/dashboard-data';
@@ -23,14 +13,18 @@ import { DeleteTenantSection } from './delete-tenant-section';
 import { SettingsItemContainer } from './settings/settings-item-container';
 import { useReportLoading } from './settings/loading-context';
 
+const ACCOUNT_LINKED_TO_DIFFERENT_USER_ERROR = 'account_already_linked_to_different_user';
+
 export function TenantSettingsClient({
   tenantId,
   authApiUrl,
   settingsUrl,
+  linkError,
 }: {
   tenantId: string;
   authApiUrl: string;
   settingsUrl: string;
+  linkError: string | null;
 }) {
   const t = useTranslations('TenantSettings');
   const [data, setData] = useState<TenantSettingsData | null>(null);
@@ -85,6 +79,20 @@ export function TenantSettingsClient({
 
   return (
     <main className="flex-1 space-y-6 p-6">
+      {linkError === ACCOUNT_LINKED_TO_DIFFERENT_USER_ERROR && (
+        <div role="alert" className="space-y-2 rounded-lg border border-destructive/50 p-4">
+          <p className="flex items-center gap-2 font-medium">
+            <TriangleAlert className="size-4" />
+            {t('accountMismatchTitle')}
+          </p>
+          <p className="text-sm text-muted-foreground">{t('accountMismatchDescription')}</p>
+          <ol className="list-decimal space-y-1 pl-5 text-sm text-muted-foreground">
+            <li>{t('accountMismatchStepSignOut')}</li>
+            <li>{t('accountMismatchStepSignIn')}</li>
+            <li>{t('accountMismatchStepRetry')}</li>
+          </ol>
+        </div>
+      )}
       {(loading || overview) && (
         <>
           <SettingsItemContainer
@@ -98,9 +106,7 @@ export function TenantSettingsClient({
             }
             icon={Bot}
             iconBackgroundColor="#5856d6"
-            trailing={
-              overview?.installation?.suspended ? <Badge variant="secondary">{t('suspended')}</Badge> : undefined
-            }
+            trailing={overview?.installation?.suspended ? <Badge variant="secondary">{t('suspended')}</Badge> : undefined}
           >
             {overview?.installation ? (
               <>

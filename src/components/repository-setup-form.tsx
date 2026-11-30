@@ -54,9 +54,7 @@ export function RepositorySetupForm({
   const plan: { plan: RepositoryPlan; fullName: string } | null = (() => {
     if (disabled || !owner || !name) return null;
     const fullName = `${owner}/${name}`;
-    const existing = existingRepositories.find(
-      (repository) => repository.fullName.toLowerCase() === fullName.toLowerCase()
-    );
+    const existing = existingRepositories.find((repository) => repository.fullName.toLowerCase() === fullName.toLowerCase());
     if (!existing) return { plan: 'create', fullName };
     return { plan: existing.private ? 'blocked' : 'overwrite', fullName: existing.fullName };
   })();

@@ -3,16 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import {
-  Button,
-  Dialog,
-  DialogBackdrop,
-  DialogPopup,
-  DialogPortal,
-  DialogTitle,
-  Spinner,
-  toast,
-} from '@karasu-lab/ui';
+import { Button, Dialog, DialogBackdrop, DialogPopup, DialogPortal, DialogTitle, Spinner, toast } from '@karasu-lab/ui';
 import { Trash2 } from 'lucide-react';
 import { SettingsItemContainer } from './settings/settings-item-container';
 
@@ -44,9 +35,7 @@ export function DeleteTenantSection({
       if (!response.ok) {
         const data = (await response.json().catch(() => null)) as { message?: unknown; error?: unknown } | null;
         throw new Error(
-          (typeof data?.message === 'string' && data.message) ||
-            (typeof data?.error === 'string' && data.error) ||
-            `http_${response.status}`
+          (typeof data?.message === 'string' && data.message) || (typeof data?.error === 'string' && data.error) || `http_${response.status}`
         );
       }
       setConfirmOpen(false);

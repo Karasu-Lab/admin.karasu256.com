@@ -20,7 +20,14 @@ export function syncFailureReasonSchema() {
 export type SyncFailureReason = z.infer<ReturnType<typeof syncFailureReasonSchema>>;
 
 export function pointerUpdateReasonSchema() {
-  return z.enum([...syncFailureReasonSchema().options, 'dispatch_failed', 'branch_not_allowed', 'pull_request_failed', 'event_id_required', 'event_not_found']);
+  return z.enum([
+    ...syncFailureReasonSchema().options,
+    'dispatch_failed',
+    'branch_not_allowed',
+    'pull_request_failed',
+    'event_id_required',
+    'event_not_found',
+  ]);
 }
 
 export type PointerUpdateReason = z.infer<ReturnType<typeof pointerUpdateReasonSchema>>;

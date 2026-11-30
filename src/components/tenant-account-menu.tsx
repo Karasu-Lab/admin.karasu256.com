@@ -26,13 +26,7 @@ export function TenantAccountMenu({
   const [dialogOpen, setDialogOpen] = useState(false);
   return (
     <>
-      <AccountMenu
-        signInHref={signInHref}
-        settingsHref={settingsHref}
-        onSignOut={onSignOut}
-        labels={labels}
-        triggerAriaLabel={triggerAriaLabel}
-      >
+      <AccountMenu signInHref={signInHref} settingsHref={settingsHref} onSignOut={onSignOut} labels={labels} triggerAriaLabel={triggerAriaLabel}>
         <TenantMenuSection tenants={tenants} onAddTenant={() => setDialogOpen(true)} />
       </AccountMenu>
       <CreateTenantDialog open={dialogOpen} onOpenChange={setDialogOpen} authApiUrl={authApiUrl} />

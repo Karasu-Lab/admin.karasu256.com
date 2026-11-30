@@ -124,12 +124,7 @@ export class PackageUpdateEvents {
     };
   }
 
-  async finish(
-    id: string,
-    organizationId: string,
-    status: Exclude<PackageUpdateStatus, 'processing'>,
-    reason?: string
-  ): Promise<void> {
+  async finish(id: string, organizationId: string, status: Exclude<PackageUpdateStatus, 'processing'>, reason?: string): Promise<void> {
     const db = await getDb();
     await db
       .update(packageUpdateEvents)

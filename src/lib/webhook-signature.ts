@@ -8,9 +8,7 @@ export class GithubWebhookSignature {
 
   isValid(secret: string, body: string, header: string | null): boolean {
     if (!header?.startsWith(this.prefix)) return false;
-    const expected = Buffer.from(
-      `${this.prefix}${createHmac(this.algorithm, secret).update(body).digest(this.digestEncoding)}`
-    );
+    const expected = Buffer.from(`${this.prefix}${createHmac(this.algorithm, secret).update(body).digest(this.digestEncoding)}`);
     const actual = Buffer.from(header);
     return expected.length === actual.length && timingSafeEqual(expected, actual);
   }

@@ -5,11 +5,7 @@ import { getTenantSetupCompleted } from '@/lib/setup-completion';
 import { TenantAccess } from '@/lib/tenant-access';
 import { PackageUpdateEvents, type LiveFeedData } from '@/lib/update-events';
 
-export default async function Home({
-  searchParams,
-}: {
-  searchParams?: Promise<{ tenant?: string }>;
-}) {
+export default async function Home({ searchParams }: { searchParams?: Promise<{ tenant?: string }> }) {
   const params = (await searchParams) ?? {};
   let initialSetupCompleted = false;
   let initialFeed: LiveFeedData | null = null;

@@ -28,13 +28,7 @@ export const githubPushWebhookPayloadSchema = githubWebhookBaseSchema.extend(git
 
 export type GitHubPushWebhookPayload = z.infer<typeof githubPushWebhookPayloadSchema>;
 
-export const githubInstallationWebhookActionSchema = z.enum([
-  'created',
-  'deleted',
-  'suspend',
-  'unsuspend',
-  'new_permissions_accepted',
-]);
+export const githubInstallationWebhookActionSchema = z.enum(['created', 'deleted', 'suspend', 'unsuspend', 'new_permissions_accepted']);
 
 export type GitHubInstallationWebhookAction = z.infer<typeof githubInstallationWebhookActionSchema>;
 
@@ -49,9 +43,7 @@ export const githubInstallationWebhookPartSchema = z.object({
   }),
 });
 
-export const githubInstallationWebhookPayloadSchema = githubWebhookBaseSchema.extend(
-  githubInstallationWebhookPartSchema.shape
-);
+export const githubInstallationWebhookPayloadSchema = githubWebhookBaseSchema.extend(githubInstallationWebhookPartSchema.shape);
 
 export type GitHubInstallationWebhookPayload = z.infer<typeof githubInstallationWebhookPayloadSchema>;
 
@@ -76,9 +68,7 @@ export const githubWorkflowRunWebhookPartSchema = z.object({
   }),
 });
 
-export const githubWorkflowRunWebhookPayloadSchema = githubWebhookBaseSchema.extend(
-  githubWorkflowRunWebhookPartSchema.shape
-);
+export const githubWorkflowRunWebhookPayloadSchema = githubWebhookBaseSchema.extend(githubWorkflowRunWebhookPartSchema.shape);
 
 export type GitHubWorkflowRunWebhookPayload = z.infer<typeof githubWorkflowRunWebhookPayloadSchema>;
 

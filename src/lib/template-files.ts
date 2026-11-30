@@ -51,9 +51,7 @@ export class TemplateFiles {
   constructor(readonly assets: TemplateAssetSource = new CloudflareTemplateAssets()) {}
 
   render(template: string, values: TemplateValues): string {
-    return template.replace(this.placeholderPattern, (placeholder, key: string) =>
-      Object.hasOwn(values, key) ? values[key] : placeholder
-    );
+    return template.replace(this.placeholderPattern, (placeholder, key: string) => (Object.hasOwn(values, key) ? values[key] : placeholder));
   }
 
   async load(set: TemplateSetName, values: TemplateValues = {}): Promise<SetupFile[]> {

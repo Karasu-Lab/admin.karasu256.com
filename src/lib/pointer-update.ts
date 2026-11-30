@@ -108,9 +108,7 @@ export class PointerUpdateFlow {
         state: this.commitStates.pending,
         context: this.pointerUpdateStatusContext,
         description: `Updating ${repositoryFullName} to ${this.shortSha(afterSha)}`,
-      }).catch((caught) =>
-        log('pointer_update_status_failed', { organizationId, repositoryFullName, message: this.messageOf(caught) }, 'error')
-      );
+      }).catch((caught) => log('pointer_update_status_failed', { organizationId, repositoryFullName, message: this.messageOf(caught) }, 'error'));
       await this.events.setContext(eventId, organizationId, {
         sourcePullRequestNumber: found.number,
         sourceHeadSha: found.headSha,
@@ -308,11 +306,7 @@ export class PointerUpdateFlow {
     }
   }
 
-  private async onNoop(input: {
-    organizationId: string;
-    npmRepositoryFullName: string;
-    record: PackageUpdateRecord;
-  }): Promise<PointerResultOutcome> {
+  private async onNoop(input: { organizationId: string; npmRepositoryFullName: string; record: PackageUpdateRecord }): Promise<PointerResultOutcome> {
     const { organizationId, npmRepositoryFullName, record } = input;
     await this.events.finish(record.id, organizationId, this.updateStatuses.completed);
     await this.finishStage({ organizationId, npmRepositoryFullName, record, outcome: this.stageOutcomes.completed, pullRequestUrl: null });
@@ -335,11 +329,7 @@ export class PointerUpdateFlow {
     return { accepted: true };
   }
 
-  async handleResult(input: {
-    organizationId: string;
-    npmRepositoryFullName: string;
-    result: SyncResult;
-  }): Promise<PointerResultOutcome> {
+  async handleResult(input: { organizationId: string; npmRepositoryFullName: string; result: SyncResult }): Promise<PointerResultOutcome> {
     const { organizationId, npmRepositoryFullName, result } = input;
     if (!result.eventId) return { accepted: false, reason: this.reasons.event_id_required };
     const record = await this.events.get(result.eventId, organizationId);

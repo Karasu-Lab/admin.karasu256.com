@@ -153,11 +153,7 @@ export async function commitContents(input: CommitContentsInput): Promise<Commit
 }
 
 export async function dispatchRepositoryEvent(input: RepositoryDispatchInput): Promise<void> {
-  await gitApiJson(
-    '/api/internal/dispatches/create',
-    repositoryDispatchInputSchema().parse(input),
-    z.object({ dispatched: z.boolean() })
-  );
+  await gitApiJson('/api/internal/dispatches/create', repositoryDispatchInputSchema().parse(input), z.object({ dispatched: z.boolean() }));
 }
 
 export async function createBotPullRequest(body: PullRequestInput): Promise<BotPullRequest> {
@@ -174,11 +170,7 @@ export async function findMergedPullRequestByCommit(body: {
   repositoryFullName: string;
   sha: string;
 }): Promise<MergedPullRequest | null> {
-  const data = await gitApiJson(
-    '/api/internal/pull-requests/find-by-commit',
-    body,
-    z.object({ pullRequest: mergedPullRequestSchema().nullable() })
-  );
+  const data = await gitApiJson('/api/internal/pull-requests/find-by-commit', body, z.object({ pullRequest: mergedPullRequestSchema().nullable() }));
   return data.pullRequest;
 }
 
@@ -188,11 +180,7 @@ export async function createIssueComment(body: {
   issueNumber: number;
   body: string;
 }): Promise<{ id: number; url: string }> {
-  const data = await gitApiJson(
-    '/api/internal/comments/create',
-    body,
-    z.object({ comment: z.object({ id: z.number(), url: z.string() }) })
-  );
+  const data = await gitApiJson('/api/internal/comments/create', body, z.object({ comment: z.object({ id: z.number(), url: z.string() }) }));
   return data.comment;
 }
 
@@ -202,11 +190,7 @@ export async function updateIssueComment(body: {
   commentId: number;
   body: string;
 }): Promise<{ url: string }> {
-  const data = await gitApiJson(
-    '/api/internal/comments/update',
-    body,
-    z.object({ comment: z.object({ url: z.string() }) })
-  );
+  const data = await gitApiJson('/api/internal/comments/update', body, z.object({ comment: z.object({ url: z.string() }) }));
   return data.comment;
 }
 

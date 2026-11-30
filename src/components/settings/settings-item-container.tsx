@@ -200,10 +200,7 @@ export function SettingsItemContainer({
       <div className={cn('flex gap-3', children !== undefined ? 'items-start' : 'items-center')}>
         {(Icon !== null || iconImageSrc !== undefined || iconNode !== undefined) && (
           <span aria-hidden="true" className="pointer-events-none relative shrink-0">
-            <span
-              className="flex size-8 items-center justify-center overflow-hidden rounded-md"
-              style={{ backgroundColor: iconBackgroundColor }}
-            >
+            <span className="flex size-8 items-center justify-center overflow-hidden rounded-md" style={{ backgroundColor: iconBackgroundColor }}>
               {iconImageSrc ? (
                 <img src={iconImageSrc} alt="" className="size-full object-cover" />
               ) : iconNode !== undefined ? (
@@ -222,9 +219,7 @@ export function SettingsItemContainer({
         <span className="min-w-0 flex-1">
           <span className="pointer-events-none block">
             <FittingText text={title} autoFit={autoFitText} className="text-sm font-medium" />
-            {description !== undefined && (
-              <FittingText text={description} autoFit={autoFitText} className="text-sm text-muted-foreground" />
-            )}
+            {description !== undefined && <FittingText text={description} autoFit={autoFitText} className="text-sm text-muted-foreground" />}
           </span>
           {children !== undefined && <span className="relative z-10 mt-1 block">{children}</span>}
         </span>

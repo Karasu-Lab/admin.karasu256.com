@@ -12,11 +12,7 @@ export async function unlinkPackageAction(input: { organizationId: string; packa
   await new PackageLinking().unlink(input.organizationId, input.packageId);
 }
 
-export async function setPackageEnabledAction(input: {
-  organizationId: string;
-  packageId: string;
-  enabled: boolean;
-}): Promise<void> {
+export async function setPackageEnabledAction(input: { organizationId: string; packageId: string; enabled: boolean }): Promise<void> {
   const { userId } = await new TenantAccess().requireSetupRole(input.organizationId);
   await setTenantPackageEnabled(input.organizationId, input.packageId, { userId, enabled: input.enabled });
 }

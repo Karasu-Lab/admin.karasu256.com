@@ -16,12 +16,8 @@ export const tenantNpmRepository = sqliteTable(
     updatedAt: text('updated_at').notNull(),
   },
   (table) => [
-    uniqueIndex('idx_tenant_npm_repository_npm_repository_id')
-      .on(table.npmRepositoryId)
-      .where(isNotNull(table.npmRepositoryId)),
-    uniqueIndex('idx_tenant_npm_repository_npm_repository_full_name')
-      .on(table.npmRepositoryFullName)
-      .where(isNotNull(table.npmRepositoryFullName)),
+    uniqueIndex('idx_tenant_npm_repository_npm_repository_id').on(table.npmRepositoryId).where(isNotNull(table.npmRepositoryId)),
+    uniqueIndex('idx_tenant_npm_repository_npm_repository_full_name').on(table.npmRepositoryFullName).where(isNotNull(table.npmRepositoryFullName)),
     uniqueIndex('idx_tenant_npm_repository_workflow_template_repository_id')
       .on(table.workflowTemplateRepositoryId)
       .where(isNotNull(table.workflowTemplateRepositoryId)),

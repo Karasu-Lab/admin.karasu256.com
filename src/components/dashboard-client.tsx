@@ -130,11 +130,7 @@ export function DashboardClient({
       {!loading && tenants.length > 1 && (
         <div className="flex flex-wrap gap-2">
           {tenants.map((tenant) => (
-            <Button
-              key={tenant.id}
-              variant={tenant.id === selected?.id ? 'default' : 'outline'}
-              render={<Link href={`/?tenant=${tenant.id}`} />}
-            >
+            <Button key={tenant.id} variant={tenant.id === selected?.id ? 'default' : 'outline'} render={<Link href={`/?tenant=${tenant.id}`} />}>
               {tenant.name}
             </Button>
           ))}
@@ -160,9 +156,7 @@ export function DashboardClient({
             {steps.map((step, index) => (
               <div key={step.title} className="flex flex-wrap items-center gap-3 rounded-md border p-3">
                 {!loading && (
-                  <Badge variant={step.done ? 'default' : 'secondary'}>
-                    {step.done ? tOnboarding('completed') : tOnboarding('notCompleted')}
-                  </Badge>
+                  <Badge variant={step.done ? 'default' : 'secondary'}>{step.done ? tOnboarding('completed') : tOnboarding('notCompleted')}</Badge>
                 )}
                 <div className="min-w-0">
                   <p className="font-medium">{step.title}</p>

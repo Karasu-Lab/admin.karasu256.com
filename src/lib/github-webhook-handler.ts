@@ -16,7 +16,15 @@ export function webhookErrorSchema() {
 }
 
 export function webhookIgnoredReasonSchema() {
-  return z.enum(['event_ignored', 'default_branch_missing', 'not_default_branch', 'branch_deleted', 'not_accepted', 'npm_not_configured', 'npm_repository_lookup_failed']);
+  return z.enum([
+    'event_ignored',
+    'default_branch_missing',
+    'not_default_branch',
+    'branch_deleted',
+    'not_accepted',
+    'npm_not_configured',
+    'npm_repository_lookup_failed',
+  ]);
 }
 
 export function webhookContextSchema() {
@@ -125,7 +133,12 @@ export class GithubWebhookHandler {
     } catch (caught) {
       log(
         'github_webhook_failed',
-        { reason: this.ignored.npm_repository_lookup_failed, deliveryId: context.deliveryId, organizationId: decision.organizationId, message: this.messageOf(caught) },
+        {
+          reason: this.ignored.npm_repository_lookup_failed,
+          deliveryId: context.deliveryId,
+          organizationId: decision.organizationId,
+          message: this.messageOf(caught),
+        },
         'error'
       );
       return this.ignore(this.ignored.npm_repository_lookup_failed);
