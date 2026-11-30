@@ -143,6 +143,7 @@
     "deleting": "削除中",
     "install": "ボットをインストール",
     "installError": "インストールの開始に失敗しました",
+    "installUnauthorized": "サインインしてからインストールしてください",
     "installation": "GitHub App ボット",
     "installedOn": "インストール先",
     "loadError": "テナントの読み込みに失敗しました",

@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Button, Input, Label, Spinner, toast } from '@karasu-lab/ui';
 import { Package, Plus, RefreshCw, type LucideIcon } from 'lucide-react';
-import type { RepositorySetupOutcome } from '@/lib/repository-setup';
+import type { RepositorySetupFailure, RepositorySetupOutcome } from '@/lib/repository-setup';
 import type { InstallationRepository } from '@/lib/tenants';
 import { SettingsItemContainer } from './settings/settings-item-container';
 
@@ -38,7 +38,7 @@ export function RepositorySetupForm({
   defaultRepositoryName: string;
   disabled?: boolean;
   onRefresh?: () => Promise<void> | void;
-  startSetup: (input: { organizationId: string; repositoryName: string }) => Promise<{ outcome: RepositorySetupOutcome }>;
+  startSetup: (input: { organizationId: string; repositoryName: string }) => Promise<{ outcome: RepositorySetupOutcome } | RepositorySetupFailure>;
   icon?: LucideIcon;
   iconBackgroundColor?: string;
 }) {
@@ -69,6 +69,10 @@ export function RepositorySetupForm({
     setBusy(true);
     try {
       const result = await startSetup({ organizationId, repositoryName: name });
+      if ('failed' in result) {
+        toast.error(t('error'));
+        return;
+      }
       toast.success(result.outcome === 'overwritten' ? t('doneOverwritten') : t('done'));
       if (onRefresh) {
         await onRefresh();

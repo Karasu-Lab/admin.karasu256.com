@@ -3,7 +3,13 @@ import { z } from 'zod';
 import { getClientConfig } from './client-config';
 import { commitContents, createBotPullRequest, createTenantRepository, listTenantRepositories } from './git-api';
 import { GithubIdentifiers } from './github-identifiers';
-import { deleteTenantNpmRepository, getTenantNpmRepository, saveTenantNpmRepository } from './npm-repository';
+import {
+  deleteTenantNpmRepository,
+  getTenantNpmRepository,
+  releaseNpmRepositoryFromOtherTenants,
+  releaseTemplateRepositoryFromOtherTenants,
+  saveTenantNpmRepository,
+} from './npm-repository';
 import { TemplateFiles, type SetupFile } from './template-files';
 import { TenantAccess } from './tenant-access';
 import type { InstallationRepository } from './tenants';
@@ -25,6 +31,12 @@ export function templateRepositorySetupResultSchema() {
 }
 
 export type TemplateRepositorySetupResult = z.infer<ReturnType<typeof templateRepositorySetupResultSchema>>;
+
+export function repositorySetupFailureSchema() {
+  return z.object({ failed: z.literal(true) });
+}
+
+export type RepositorySetupFailure = z.infer<ReturnType<typeof repositorySetupFailureSchema>>;
 
 export function setupTargetSchema() {
   return z.object({
@@ -139,6 +151,7 @@ export class RepositorySetup {
     const workflowTemplateRepositoryName = existing?.workflowTemplateRepositoryName ?? this.defaultTemplateRepositoryName;
     await saveTenantNpmRepository({ organizationId, owner: target.owner, npmRepositoryName, workflowTemplateRepositoryName });
     const setup = await this.createOrReuse({ organizationId, target, name: npmRepositoryName });
+    await releaseNpmRepositoryFromOtherTenants(organizationId, setup.repository.id, setup.repository.fullName);
     await saveTenantNpmRepository({
       organizationId,
       owner: target.owner,
@@ -164,6 +177,7 @@ export class RepositorySetup {
       workflowTemplateRepositoryName: templateRepositoryName,
     });
     const setup = await this.createOrReuse({ organizationId, target, name: templateRepositoryName, isTemplate: true });
+    await releaseTemplateRepositoryFromOtherTenants(organizationId, setup.repository.id);
     await saveTenantNpmRepository({
       organizationId,
       owner: target.owner,
