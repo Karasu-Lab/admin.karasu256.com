@@ -6,12 +6,7 @@ import { getTenantNpmRepository, tenantNpmRepositorySchema } from './npm-reposit
 import { PackageLinking } from './package-linking';
 import { getTenantSetupCompleted } from './setup-completion';
 import { TenantAccess } from './tenant-access';
-import {
-  installationRepositorySchema,
-  tenantOverviewSchema,
-  tenantSummarySchema,
-  type TenantSummary,
-} from './tenants';
+import { installationRepositorySchema, tenantOverviewSchema, tenantSummarySchema, type TenantSummary } from './tenants';
 import { PackageUpdateEvents, liveFeedDataSchema, type LiveFeedData } from './update-events';
 import { WebhookSecrets } from './webhook-secret';
 import { log } from '@karasu-lab/utils/server';

@@ -2,18 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import {
-  Button,
-  Dialog,
-  DialogBackdrop,
-  DialogPopup,
-  DialogPortal,
-  DialogTitle,
-  Input,
-  Label,
-  Spinner,
-  toast,
-} from '@karasu-lab/ui';
+import { Button, Dialog, DialogBackdrop, DialogPopup, DialogPortal, DialogTitle, Input, Label, Spinner, toast } from '@karasu-lab/ui';
 import { Copy, Plus, RefreshCw, Webhook } from 'lucide-react';
 import { getPackagesDataAction } from '@/app/actions/dashboard';
 import { rotateWebhookSecretAction } from '@/app/actions/tenant';
@@ -110,12 +99,7 @@ export function PackagesClient({ tenantId }: { tenantId?: string }) {
         </SettingsItemContainer>
       )}
       {(loading || selected) && (
-        <LinkedPackagesSection
-          organizationId={selected?.id ?? ''}
-          packages={overview?.linkedPackages ?? []}
-          disabled={loading}
-          onRefresh={load}
-        />
+        <LinkedPackagesSection organizationId={selected?.id ?? ''} packages={overview?.linkedPackages ?? []} disabled={loading} onRefresh={load} />
       )}
       <Dialog open={rotateDialogOpen} onOpenChange={(open) => !open && setRotateDialogOpen(false)}>
         <DialogPortal>

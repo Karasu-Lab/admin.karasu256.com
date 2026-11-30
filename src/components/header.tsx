@@ -28,12 +28,7 @@ export async function Header() {
   }
 
   return (
-    <UiHeader
-      logo={<HeaderTitle />}
-      locales={localeLabels}
-      currentLocale={currentLocale}
-      onLocaleChange={setLocaleAction}
-    >
+    <UiHeader logo={<HeaderTitle />} locales={localeLabels} currentLocale={currentLocale} onLocaleChange={setLocaleAction}>
       <TenantAccountMenu
         tenants={tenants}
         authApiUrl={clientConfig.authApiUrl}

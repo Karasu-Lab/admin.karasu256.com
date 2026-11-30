@@ -2,23 +2,10 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import {
-  Button,
-  Dialog,
-  DialogBackdrop,
-  DialogPopup,
-  DialogPortal,
-  DialogTitle,
-  Spinner,
-  toast,
-} from '@karasu-lab/ui';
+import { Button, Dialog, DialogBackdrop, DialogPopup, DialogPortal, DialogTitle, Spinner, toast } from '@karasu-lab/ui';
 import { Package, PackageCheck, Unlink, Workflow } from 'lucide-react';
 import { getSetupDataAction } from '@/app/actions/dashboard';
-import {
-  startNpmRepositorySetupAction,
-  startTemplateRepositorySetupAction,
-  unlinkNpmSetupAction,
-} from '@/app/actions/repository-setup';
+import { startNpmRepositorySetupAction, startTemplateRepositorySetupAction, unlinkNpmSetupAction } from '@/app/actions/repository-setup';
 import type { SetupData } from '@/lib/dashboard-data';
 import { RepositorySetupForm } from './repository-setup-form';
 import { SettingsItemContainer } from './settings/settings-item-container';
@@ -69,9 +56,7 @@ export function SetupClient({ tenantId }: { tenantId?: string }) {
     <main className="flex-1 space-y-6 p-6">
       {!loading && !signedIn && <p className="text-muted-foreground">{tNpmSetup('noTenant')}</p>}
       {!loading && signedIn && !selected && <p className="text-muted-foreground">{tNpmSetup('noTenant')}</p>}
-      {!loading && selected && overview && !overview.installation && (
-        <p className="text-muted-foreground">{tNpmSetup('noTenant')}</p>
-      )}
+      {!loading && selected && overview && !overview.installation && <p className="text-muted-foreground">{tNpmSetup('noTenant')}</p>}
       {selected && alreadyDone && (
         <SettingsItemContainer
           title={tNpmSetup('alreadyDone')}
@@ -124,9 +109,7 @@ export function SetupClient({ tenantId }: { tenantId?: string }) {
             defaultRepositoryName="npm"
             disabled={loading}
             onRefresh={load}
-            startSetup={({ organizationId, repositoryName }) =>
-              startNpmRepositorySetupAction({ organizationId, npmRepositoryName: repositoryName })
-            }
+            startSetup={({ organizationId, repositoryName }) => startNpmRepositorySetupAction({ organizationId, npmRepositoryName: repositoryName })}
             icon={Package}
             iconBackgroundColor="#cb3837"
           />

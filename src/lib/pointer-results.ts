@@ -79,11 +79,7 @@ export class PointerResultsHandler {
       },
       [this.resultStatuses.noop]: async () => ({ accepted: true }),
       [this.resultStatuses.failed]: async () => {
-        log(
-          'package_sync_failed',
-          { organizationId: mirror.organizationId, event: result.event, reason: result.reason, path: result.path },
-          'error'
-        );
+        log('package_sync_failed', { organizationId: mirror.organizationId, event: result.event, reason: result.reason, path: result.path }, 'error');
         return { accepted: true };
       },
     };

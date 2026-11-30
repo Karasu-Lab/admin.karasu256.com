@@ -60,9 +60,7 @@ export async function saveTenantNpmRepository(input: SaveTenantNpmRepositoryInpu
     ...(input.npmRepositoryId != null ? { npmRepositoryId: input.npmRepositoryId } : {}),
     ...(input.npmRepositoryFullName != null ? { npmRepositoryFullName: input.npmRepositoryFullName } : {}),
     ...(input.workflowTemplateRepositoryId != null ? { workflowTemplateRepositoryId: input.workflowTemplateRepositoryId } : {}),
-    ...(input.workflowTemplateRepositoryFullName != null
-      ? { workflowTemplateRepositoryFullName: input.workflowTemplateRepositoryFullName }
-      : {}),
+    ...(input.workflowTemplateRepositoryFullName != null ? { workflowTemplateRepositoryFullName: input.workflowTemplateRepositoryFullName } : {}),
   };
   await db
     .insert(tenantNpmRepository)

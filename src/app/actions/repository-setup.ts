@@ -1,15 +1,8 @@
 'use server';
 
-import {
-  RepositorySetup,
-  type NpmRepositorySetupResult,
-  type TemplateRepositorySetupResult,
-} from '@/lib/repository-setup';
+import { RepositorySetup, type NpmRepositorySetupResult, type TemplateRepositorySetupResult } from '@/lib/repository-setup';
 
-export async function startNpmRepositorySetupAction(input: {
-  organizationId: string;
-  npmRepositoryName: string;
-}): Promise<NpmRepositorySetupResult> {
+export async function startNpmRepositorySetupAction(input: { organizationId: string; npmRepositoryName: string }): Promise<NpmRepositorySetupResult> {
   return new RepositorySetup().startNpm(input.organizationId, input.npmRepositoryName);
 }
 

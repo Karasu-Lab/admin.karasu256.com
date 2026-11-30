@@ -31,21 +31,16 @@ export function CreateTenantDialog({ open, onOpenChange, authApiUrl }: CreateTen
   const submit = async () => {
     setSubmitting(true);
     try {
-      const response = await fetch(
-        `${authApiUrl}/api/auth/organization/create`,
-        {
-          method: 'POST',
-          credentials: 'include',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ name, slug, type: ADMIN_TENANT_TYPE }),
-        }
-      );
+      const response = await fetch(`${authApiUrl}/api/auth/organization/create`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ name, slug, type: ADMIN_TENANT_TYPE }),
+      });
       if (!response.ok) {
         const data = (await response.json().catch(() => null)) as { message?: unknown; error?: unknown } | null;
         throw new Error(
-          (typeof data?.message === 'string' && data.message) ||
-            (typeof data?.error === 'string' && data.error) ||
-            `http_${response.status}`
+          (typeof data?.message === 'string' && data.message) || (typeof data?.error === 'string' && data.error) || `http_${response.status}`
         );
       }
       onOpenChange(false);

@@ -43,9 +43,7 @@ export function TenantProfileClient({ tenantId, authApiUrl }: { tenantId: string
       if (!response.ok) {
         const data = (await response.json().catch(() => null)) as { message?: unknown; error?: unknown } | null;
         throw new Error(
-          (typeof data?.message === 'string' && data.message) ||
-            (typeof data?.error === 'string' && data.error) ||
-            `http_${response.status}`
+          (typeof data?.message === 'string' && data.message) || (typeof data?.error === 'string' && data.error) || `http_${response.status}`
         );
       }
       await load();

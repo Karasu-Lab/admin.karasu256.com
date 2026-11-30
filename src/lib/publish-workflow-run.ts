@@ -1,13 +1,7 @@
 import 'server-only';
 import { z } from 'zod';
 import { log } from '@karasu-lab/utils/server';
-import {
-  commitStatusStateSchema,
-  createCommitStatus,
-  createIssueComment,
-  findMergedPullRequestByCommit,
-  updateIssueComment,
-} from './git-api';
+import { commitStatusStateSchema, createCommitStatus, createIssueComment, findMergedPullRequestByCommit, updateIssueComment } from './git-api';
 import type { GitHubWorkflowRunWebhookPayload } from './github-webhook';
 import { getTenantNpmRepositoryByRepositoryId } from './npm-repository';
 import { PublishComments, PublishProgress, type PackagePublishProgress } from './publish-progress';
@@ -45,10 +39,7 @@ export class PublishWorkflowRunHandler {
     return caught instanceof Error ? caught.message : String(caught);
   }
 
-  private async identifyBumpBranch(
-    payload: GitHubWorkflowRunWebhookPayload,
-    organizationId: string
-  ): Promise<RegExpExecArray | null> {
+  private async identifyBumpBranch(payload: GitHubWorkflowRunWebhookPayload, organizationId: string): Promise<RegExpExecArray | null> {
     const run = payload.workflow_run;
     const fromPullRequests = (run.pull_requests ?? []).map((entry) => entry.head.ref).find((ref) => this.bumpBranchPattern.test(ref));
     if (fromPullRequests) return this.bumpBranchPattern.exec(fromPullRequests);
@@ -82,16 +73,14 @@ export class PublishWorkflowRunHandler {
         log('publish_comment_templates_missing', { organizationId, npmRepository: npmRepositoryFullName }, 'error');
         return;
       }
-      const published = await this.comments
-        .resolvePublishedPackage(organizationId, target.repositoryFullName, target.sha)
-        .catch((caught) => {
-          log(
-            'published_package_resolve_failed',
-            { organizationId, repositoryFullName: target.repositoryFullName, message: this.messageOf(caught) },
-            'error'
-          );
-          return null;
-        });
+      const published = await this.comments.resolvePublishedPackage(organizationId, target.repositoryFullName, target.sha).catch((caught) => {
+        log(
+          'published_package_resolve_failed',
+          { organizationId, repositoryFullName: target.repositoryFullName, message: this.messageOf(caught) },
+          'error'
+        );
+        return null;
+      });
       const values = {
         packageName: published?.name ?? target.repositoryFullName,
         version: published?.version ?? target.sha.slice(0, this.shortShaLength),
@@ -132,11 +121,7 @@ export class PublishWorkflowRunHandler {
         );
       }
     } catch (caught) {
-      log(
-        'publish_comment_failed',
-        { organizationId, repositoryFullName: target.repositoryFullName, message: this.messageOf(caught) },
-        'error'
-      );
+      log('publish_comment_failed', { organizationId, repositoryFullName: target.repositoryFullName, message: this.messageOf(caught) }, 'error');
     }
   }
 
@@ -163,15 +148,13 @@ export class PublishWorkflowRunHandler {
     const branchMatch = await this.identifyBumpBranch(payload, organizationId);
     if (!branchMatch) return { accepted: false, reason: 'bump_branch_not_identified' };
     const [, repositoryName, shaPrefix] = branchMatch;
-    const target = pending.find(
-      (entry) => entry.repositoryFullName.split('/')[1] === repositoryName && entry.sha.startsWith(shaPrefix)
-    );
+    const target = pending.find((entry) => entry.repositoryFullName.split('/')[1] === repositoryName && entry.sha.startsWith(shaPrefix));
     if (!target) return { accepted: false, reason: 'no_pending_publish' };
 
     await this.report({ organizationId, npmRepositoryFullName: npmRepository.npmRepositoryFullName, target, payload });
-    await this.progress.delete(target.id, organizationId).catch((caught) =>
-      log('publish_progress_clear_failed', { organizationId, message: this.messageOf(caught) }, 'error')
-    );
+    await this.progress
+      .delete(target.id, organizationId)
+      .catch((caught) => log('publish_progress_clear_failed', { organizationId, message: this.messageOf(caught) }, 'error'));
     return { accepted: true };
   }
 }

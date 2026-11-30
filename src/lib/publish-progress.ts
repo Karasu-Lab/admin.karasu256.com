@@ -27,9 +27,7 @@ export class PublishProgress {
   async record(input: RecordPublishProgressInput): Promise<string> {
     const id = crypto.randomUUID();
     const db = await getDb();
-    await db
-      .insert(packagePublishProgress)
-      .values({ id, ...recordPublishProgressInputSchema().parse(input), createdAt: new Date().toISOString() });
+    await db.insert(packagePublishProgress).values({ id, ...recordPublishProgressInputSchema().parse(input), createdAt: new Date().toISOString() });
     return id;
   }
 
@@ -52,9 +50,7 @@ export class PublishProgress {
 
   async delete(id: string, organizationId: string): Promise<void> {
     const db = await getDb();
-    await db
-      .delete(packagePublishProgress)
-      .where(and(eq(packagePublishProgress.id, id), eq(packagePublishProgress.organizationId, organizationId)));
+    await db.delete(packagePublishProgress).where(and(eq(packagePublishProgress.id, id), eq(packagePublishProgress.organizationId, organizationId)));
   }
 }
 
@@ -75,7 +71,10 @@ export function publishedManifestSchema() {
   return z.object({
     name: z.string(),
     version: z.string(),
-    versionNaming: z.object({ pattern: z.string().optional().catch(undefined) }).optional().catch(undefined),
+    versionNaming: z
+      .object({ pattern: z.string().optional().catch(undefined) })
+      .optional()
+      .catch(undefined),
   });
 }
 
@@ -95,16 +94,10 @@ export class PublishComments {
   }
 
   render(template: string, values: Record<string, string>): string {
-    return template.replace(this.placeholderPattern, (placeholder, key: string) =>
-      Object.hasOwn(values, key) ? values[key] : placeholder
-    );
+    return template.replace(this.placeholderPattern, (placeholder, key: string) => (Object.hasOwn(values, key) ? values[key] : placeholder));
   }
 
-  async resolvePublishedPackage(
-    organizationId: string,
-    repositoryFullName: string,
-    sha: string
-  ): Promise<{ name: string; version: string } | null> {
+  async resolvePublishedPackage(organizationId: string, repositoryFullName: string, sha: string): Promise<{ name: string; version: string } | null> {
     if (!this.identifiers.isCommitSha(sha)) return null;
     const { token } = await getInstallationToken(organizationId);
     const content = await this.contents.readJson(token, repositoryFullName, this.manifestPath, sha);

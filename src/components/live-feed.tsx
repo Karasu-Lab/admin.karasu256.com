@@ -9,15 +9,7 @@ import type { LiveFeedData, PackageUpdateEvent } from '@/lib/update-events';
 import { SettingsItemContainer, SettingsItemGroup } from './settings/settings-item-container';
 import { useReportLoading } from './settings/loading-context';
 
-export function LiveFeed({
-  tenantId,
-  disabled,
-  initialFeed,
-}: {
-  tenantId?: string;
-  disabled?: boolean;
-  initialFeed?: LiveFeedData | null;
-}) {
+export function LiveFeed({ tenantId, disabled, initialFeed }: { tenantId?: string; disabled?: boolean; initialFeed?: LiveFeedData | null }) {
   const t = useTranslations('LiveFeed');
   const [feed, setFeed] = useState<LiveFeedData | null>(initialFeed ?? null);
   useReportLoading('live-feed', feed === null);
@@ -38,8 +30,7 @@ export function LiveFeed({
     source.onmessage = (event) => {
       try {
         setFeed(JSON.parse(event.data as string) as LiveFeedData);
-      } catch {
-      }
+      } catch {}
     };
     return () => {
       cancelled = true;
@@ -85,15 +76,7 @@ export function LiveFeed({
   );
 }
 
-function RecentRow({
-  event,
-  completedLabel,
-  failedLabel,
-}: {
-  event: PackageUpdateEvent;
-  completedLabel: string;
-  failedLabel: string;
-}) {
+function RecentRow({ event, completedLabel, failedLabel }: { event: PackageUpdateEvent; completedLabel: string; failedLabel: string }) {
   return (
     <SettingsItemContainer
       title={event.repositoryFullName}

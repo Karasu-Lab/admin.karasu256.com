@@ -128,9 +128,7 @@ export function LinkedPackagesSection({
           <DialogBackdrop />
           <DialogPopup className="space-y-4">
             <DialogTitle>{t('unlinkConfirmTitle')}</DialogTitle>
-            <p className="text-sm text-muted-foreground">
-              {t('unlinkConfirmDescription', { repository: unlinkTarget?.repositoryFullName ?? '' })}
-            </p>
+            <p className="text-sm text-muted-foreground">{t('unlinkConfirmDescription', { repository: unlinkTarget?.repositoryFullName ?? '' })}</p>
             <div className="flex justify-end gap-2">
               <Button variant="outline" onClick={() => setUnlinkTarget(null)} disabled={unlinking}>
                 {t('cancel')}

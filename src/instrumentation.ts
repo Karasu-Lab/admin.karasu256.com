@@ -3,8 +3,7 @@ import type { Instrumentation } from 'next';
 
 export const onRequestError: Instrumentation.onRequestError = (error, request, context) => {
   const err = error instanceof Error ? error : undefined;
-  const digest =
-    error !== null && typeof error === 'object' && 'digest' in error ? (error as { digest?: unknown }).digest : undefined;
+  const digest = error !== null && typeof error === 'object' && 'digest' in error ? (error as { digest?: unknown }).digest : undefined;
   log(
     'request_error',
     {
@@ -17,7 +16,7 @@ export const onRequestError: Instrumentation.onRequestError = (error, request, c
       routePath: context.routePath,
       routeType: context.routeType,
     },
-    'error',
+    'error'
   );
 };
 
@@ -70,9 +69,7 @@ export function register(): void {
   state.__adminErrorLoggingRegistered = true;
   wrapConsole('error', 'console_error', 'error');
   wrapConsole('warn', 'console_warn', 'warn');
-  const proc = (
-    globalThis as { process?: { on?: (event: string, listener: (reason: unknown) => void) => void } }
-  ).process;
+  const proc = (globalThis as { process?: { on?: (event: string, listener: (reason: unknown) => void) => void } }).process;
   if (proc && typeof proc.on === 'function') {
     proc.on('unhandledRejection', (reason) => {
       log('unhandled_rejection', errorFields(reason), 'error');

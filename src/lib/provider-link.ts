@@ -13,9 +13,7 @@ export async function requestProviderLinkUrl(
   const data = (await response.json().catch(() => null)) as { url?: unknown; message?: unknown; error?: unknown } | null;
   if (!response.ok || typeof data?.url !== 'string') {
     throw new Error(
-      (typeof data?.message === 'string' && data.message) ||
-        (typeof data?.error === 'string' && data.error) ||
-        `http_${response.status}`
+      (typeof data?.message === 'string' && data.message) || (typeof data?.error === 'string' && data.error) || `http_${response.status}`
     );
   }
   return data.url;

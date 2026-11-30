@@ -15,8 +15,5 @@ export async function getTenantSetupCompleted(organizationId: string): Promise<b
 
 export async function markTenantSetupCompleted(organizationId: string): Promise<void> {
   const db = await getDb();
-  await db
-    .insert(tenantSetupCompletion)
-    .values({ organizationId, completedAt: new Date().toISOString() })
-    .onConflictDoNothing();
+  await db.insert(tenantSetupCompletion).values({ organizationId, completedAt: new Date().toISOString() }).onConflictDoNothing();
 }

@@ -137,11 +137,7 @@ export async function linkTenantPackage(organizationId: string, body: LinkTenant
   });
 }
 
-export async function setTenantPackageEnabled(
-  organizationId: string,
-  packageId: string,
-  body: { userId: string; enabled: boolean }
-): Promise<void> {
+export async function setTenantPackageEnabled(organizationId: string, packageId: string, body: { userId: string; enabled: boolean }): Promise<void> {
   await apiAuthJson(`${packagePath(organizationId, packageId)}/enabled`, z.unknown(), { method: 'POST', body });
 }
 
@@ -175,9 +171,6 @@ export async function evaluatePushWebhook(body: {
   return apiAuthJson('/api/internal/webhooks/push', pushWebhookDecisionSchema(), { method: 'POST', body });
 }
 
-export async function applyInstallationWebhook(body: {
-  installationId: number;
-  action: string;
-}): Promise<InstallationWebhookResult> {
+export async function applyInstallationWebhook(body: { installationId: number; action: string }): Promise<InstallationWebhookResult> {
   return apiAuthJson('/api/internal/webhooks/installation', installationWebhookResultSchema(), { method: 'POST', body });
 }

@@ -1,0 +1,12 @@
+node_modules
+.next/
+.open-next/
+.wrangler/
+.turbo/
+dist/
+build/
+out/
+coverage/
+*.tsbuildinfo
+pnpm-lock.yaml
+public/templates/
