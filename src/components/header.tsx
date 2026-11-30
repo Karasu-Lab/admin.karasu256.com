@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Header as UiHeader, type CountryCode } from '@karasu-lab/ui';
-import { getSessionUser, getSignInUrl, signOutAction, setLocaleAction } from '@karasu-lab/utils/server';
+import { getSessionUser, signOutAction, setLocaleAction } from '@karasu-lab/utils/server';
+import { buildUriWithNext } from '@karasu-lab/utils/uri';
 import { listUserTenants } from '@/lib/api-auth';
 import { getClientConfig } from '@/lib/client-config';
 import type { TenantSummary } from '@/lib/tenants';
@@ -14,7 +15,7 @@ const localeLabels: Record<'en' | 'ja', { label: string; countryCode: CountryCod
 
 export async function Header() {
   const clientConfig = getClientConfig();
-  const signInUrl = await getSignInUrl(clientConfig.authUrl);
+  const signInUrl = buildUriWithNext(new URL('/sign-in', clientConfig.authUrl).toString(), new URL('/', clientConfig.appUrl).toString());
   const t = await getTranslations('header');
   const currentLocale = await getLocale();
   const user = await getSessionUser(clientConfig.authApiUrl);
