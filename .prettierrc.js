@@ -5,4 +5,10 @@ module.exports = {
   semi: true,
   singleQuote: true,
   endOfLine: 'auto',
+  overrides: [
+    {
+      files: 'wrangler.jsonc',
+      options: { trailingComma: 'none' },
+    },
+  ],
 };
