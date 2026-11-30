@@ -1,5 +1,5 @@
 import 'server-only';
-import { eq } from 'drizzle-orm';
+import { and, eq, ne, or } from 'drizzle-orm';
 import { z } from 'zod';
 import { tenantNpmRepository } from '@/db/schema';
 import { getDb } from './admin-db';
@@ -51,6 +51,33 @@ export async function getTenantNpmRepositoryByRepositoryId(npmRepositoryId: numb
 export async function deleteTenantNpmRepository(organizationId: string): Promise<void> {
   const db = await getDb();
   await db.delete(tenantNpmRepository).where(eq(tenantNpmRepository.organizationId, organizationId));
+}
+
+export async function releaseNpmRepositoryFromOtherTenants(
+  organizationId: string,
+  npmRepositoryId: number,
+  npmRepositoryFullName: string
+): Promise<void> {
+  const db = await getDb();
+  await db
+    .update(tenantNpmRepository)
+    .set({ npmRepositoryId: null, npmRepositoryFullName: null, updatedAt: new Date().toISOString() })
+    .where(
+      and(
+        ne(tenantNpmRepository.organizationId, organizationId),
+        or(eq(tenantNpmRepository.npmRepositoryId, npmRepositoryId), eq(tenantNpmRepository.npmRepositoryFullName, npmRepositoryFullName))
+      )
+    );
+}
+
+export async function releaseTemplateRepositoryFromOtherTenants(organizationId: string, workflowTemplateRepositoryId: number): Promise<void> {
+  const db = await getDb();
+  await db
+    .update(tenantNpmRepository)
+    .set({ workflowTemplateRepositoryId: null, workflowTemplateRepositoryFullName: null, updatedAt: new Date().toISOString() })
+    .where(
+      and(ne(tenantNpmRepository.organizationId, organizationId), eq(tenantNpmRepository.workflowTemplateRepositoryId, workflowTemplateRepositoryId))
+    );
 }
 
 export async function saveTenantNpmRepository(input: SaveTenantNpmRepositoryInput): Promise<void> {

@@ -143,6 +143,7 @@
     "deleting": "Deleting",
     "install": "Install the bot",
     "installError": "Failed to start the installation",
+    "installUnauthorized": "Sign in before installing",
     "installation": "GitHub App bot",
     "installedOn": "Installed on",
     "loadError": "Failed to load the tenant",

@@ -38,8 +38,10 @@ export function TenantSettingsClient({
       const authorizeUrl = await requestProviderLinkUrl(authApiUrl, 'github-app', settingsUrl, { organizationId: tenantId });
       const state = new URL(authorizeUrl).searchParams.get('state');
       if (!state) throw new Error(t('installError'));
-      const installUrl = await getGithubAppInstallUrlAction();
-      window.location.href = `${installUrl}?state=${encodeURIComponent(state)}`;
+      const result = await getGithubAppInstallUrlAction();
+      if (result.error === 'unauthorized') throw new Error(t('installUnauthorized'));
+      if (result.error !== undefined) throw new Error(t('installError'));
+      window.location.href = `${result.installUrl}?state=${encodeURIComponent(state)}`;
     } catch (caught) {
       toast.error(caught instanceof Error ? caught.message : t('installError'));
       setInstalling(false);
