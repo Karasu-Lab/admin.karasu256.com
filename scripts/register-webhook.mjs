@@ -1,9 +1,14 @@
-import { createHash, createHmac } from 'node:crypto';
+import { createPrivateKey, sign } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
-const internalApiSecret = process.env.INTERNAL_API_SECRET;
-if (!internalApiSecret) {
-  console.error('INTERNAL_API_SECRET is not set');
+const appId = process.env.GH_APP_ID;
+if (!appId) {
+  console.error('GH_APP_ID is not set');
+  process.exit(1);
+}
+const privateKeyPem = process.env.GH_APP_PRIVATE_KEY;
+if (!privateKeyPem) {
+  console.error('GH_APP_PRIVATE_KEY is not set');
   process.exit(1);
 }
 const webhookSecret = process.env.GH_APP_WEBHOOK_SECRET;
@@ -13,38 +18,21 @@ if (!webhookSecret) {
 }
 
 const config = JSON.parse(readFileSync('wrangler.jsonc', 'utf8'));
-const authApiUrl = config.vars?.AUTH_API_URL;
 const appUrl = config.vars?.APP_URL;
-if (!authApiUrl || !appUrl) {
-  console.error('wrangler.jsonc does not declare AUTH_API_URL and APP_URL in its production vars');
+if (!appUrl) {
+  console.error('wrangler.jsonc does not declare APP_URL in its production vars');
   process.exit(1);
 }
 
-function signRequest(secret, method, url, body) {
-  const key = createHmac('sha256', secret).update('auth-request-signature:v1').digest();
-  const { pathname, search } = new URL(url);
-  const timestamp = String(Date.now());
-  const canonical = [method.toUpperCase(), `${pathname}${search}`, timestamp, createHash('sha256').update(body).digest('hex')].join('\n');
-  const signature = createHmac('sha256', key).update(canonical).digest('base64url');
-  return { 'x-signature': signature, 'x-signature-timestamp': timestamp };
+function issueAppJwt(id, pem) {
+  const encode = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
+  const now = Math.floor(Date.now() / 1000);
+  const unsigned = `${encode({ alg: 'RS256', typ: 'JWT' })}.${encode({ iat: now - 60, exp: now + 9 * 60, iss: id })}`;
+  const key = createPrivateKey(pem.replace(/\\n/g, '\n'));
+  return `${unsigned}.${sign('RSA-SHA256', Buffer.from(unsigned), key).toString('base64url')}`;
 }
 
-const tokenUrl = `${authApiUrl.replace(/\/+$/, '')}/api/internal/github-app/token`;
-const tokenBody = '{}';
-const tokenResponse = await fetch(tokenUrl, {
-  method: 'POST',
-  headers: { 'content-type': 'application/json', ...signRequest(internalApiSecret, 'POST', tokenUrl, tokenBody) },
-  body: tokenBody,
-});
-if (!tokenResponse.ok) {
-  console.error(`Issuing the GitHub App JWT failed (${tokenResponse.status}): ${(await tokenResponse.text()).slice(0, 300)}`);
-  process.exit(1);
-}
-const { token } = await tokenResponse.json();
-if (typeof token !== 'string' || token.length === 0) {
-  console.error('Issuing the GitHub App JWT returned no token');
-  process.exit(1);
-}
+const token = issueAppJwt(appId, privateKeyPem);
 
 const webhookUrl = `${appUrl.replace(/\/+$/, '')}/api/github/webhook`;
 const response = await fetch('https://api.github.com/app/hook/config', {
