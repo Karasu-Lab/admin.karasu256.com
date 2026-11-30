@@ -15,7 +15,7 @@
   "dependencies": {
     "@karasu-lab/types": "0.1.0-80684cd",
     "@karasu-lab/ui": "0.1.0-cff91d7",
-    "@karasu-lab/utils": "0.1.0-11f53a9",
+    "@karasu-lab/utils": "0.1.0-b9813c2",
     "better-auth": "^1.7.27",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.4",
