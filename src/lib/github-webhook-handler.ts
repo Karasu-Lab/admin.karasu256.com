@@ -126,12 +126,9 @@ export class GithubWebhookHandler {
     }
     if (!decision.accepted || !decision.organizationId || !decision.package) {
       const reason = decision.reason ?? this.ignored.not_accepted;
-      const expected = this.expectedSkipReasons.has(reason);
-      log(
-        expected ? 'github_webhook_skipped' : 'github_webhook_failed',
-        { reason, deliveryId: context.deliveryId, repositoryFullName: push.repository.full_name },
-        expected ? 'info' : 'error'
-      );
+      if (!this.expectedSkipReasons.has(reason)) {
+        log('github_webhook_failed', { reason, deliveryId: context.deliveryId, repositoryFullName: push.repository.full_name }, 'error');
+      }
       return Response.json(
         { accepted: false, reason: context.routedOrganizationId ? this.ignored.not_accepted : (decision.reason ?? this.ignored.not_accepted) },
         { status: 202 }
