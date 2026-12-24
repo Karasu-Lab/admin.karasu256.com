@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import { LayoutDashboard, Package, Settings } from 'lucide-react';
@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 export function NavSidebar() {
   const t = useTranslations('Navigation');
   const pathname = usePathname();
+  const reduceMotion = useReducedMotion();
 
   const items = [
     { href: '/', label: t('dashboard'), icon: LayoutDashboard },
@@ -31,7 +32,7 @@ export function NavSidebar() {
             <motion.div
               layoutId="nav-highlight"
               className="absolute inset-0 rounded-md bg-muted"
-              transition={{ type: 'spring', stiffness: 400, damping: 35 }}
+              transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 35 }}
             />
           )}
           <Icon className="relative z-10 size-4" />

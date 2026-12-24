@@ -74,7 +74,6 @@ export function PackagesClient({ tenantId }: { tenantId?: string }) {
           title={t('webhookTitle')}
           description={!loading && canManage && !webhookSecret ? t('webhookSecretNotSet') : undefined}
           icon={Webhook}
-          iconBackgroundColor="#af52de"
         >
           <div className="space-y-4">
             {!loading && canManage && webhookSecret && (

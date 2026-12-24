@@ -7,7 +7,6 @@ import { getSessionUser } from '@karasu-lab/utils/server';
 import { Header } from '@/components/header';
 import { LoadingProvider } from '@/components/settings/loading-context';
 import { getClientConfig } from '@/lib/client-config';
-import { GithubCorner } from '@/components/github-corner';
 import { NavSidebar } from '@/components/nav-sidebar';
 import './globals.css';
 
@@ -45,7 +44,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                     <NavSidebar />
                     <main className="min-w-0 flex-1">{children}</main>
                   </div>
-                  <GithubCorner />
                 </LoadingProvider>
               </TooltipProvider>
             </PopUpMenuProvider>

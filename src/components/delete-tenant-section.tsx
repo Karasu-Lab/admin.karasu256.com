@@ -49,7 +49,7 @@ export function DeleteTenantSection({
   };
 
   return (
-    <SettingsItemContainer title={t('deleteTitle')} description={t('deleteDescription')} icon={Trash2} iconBackgroundColor="#ff3b30">
+    <SettingsItemContainer title={t('deleteTitle')} description={t('deleteDescription')} icon={Trash2} iconTone="destructive">
       <Button variant="destructive" disabled={disabled} onClick={() => setConfirmOpen(true)}>
         <Trash2 />
         {t('delete')}
