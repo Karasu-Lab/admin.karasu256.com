@@ -3,7 +3,6 @@
   "Dashboard": {
     "loadError": "セットアップ状態の読み込みに失敗しました",
     "noTenants": "テナントはまだありません。最初のテナントを作成してください。",
-    "signInRequired": "テナントを管理するにはサインインしてください。",
     "title": "ダッシュボード"
   },
   "LiveFeed": {
@@ -16,6 +15,7 @@
     "title": "実況"
   },
   "Metadata": { "title": "Karasu Lab 管理" },
+  "SignInGate": { "message": "アクセスするにはKarasu Labでサインインしてください。", "button": "サインインする" },
   "Navigation": { "dashboard": "ダッシュボード", "packages": "パッケージ一覧", "setup": "セットアップ", "toggleMenu": "メニューを開閉" },
   "NpmSetup": {
     "createShort": "作成",
