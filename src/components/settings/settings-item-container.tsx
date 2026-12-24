@@ -45,8 +45,6 @@ export interface SettingsItemContainerProps {
   className?: string;
 }
 
-const MIN_FONT_SIZE_PX = 10;
-
 function FittingText({ text, autoFit, className }: { text: string; autoFit: boolean; className?: string }) {
   const ref = React.useRef<HTMLSpanElement>(null);
 
@@ -56,7 +54,7 @@ function FittingText({ text, autoFit, className }: { text: string; autoFit: bool
     const fit = () => {
       el.style.fontSize = '';
       let size = Number.parseFloat(window.getComputedStyle(el).fontSize);
-      while (el.scrollWidth > el.clientWidth && size > MIN_FONT_SIZE_PX) {
+      while (el.scrollWidth > el.clientWidth && size > 10) {
         size -= 1;
         el.style.fontSize = `${size}px`;
       }

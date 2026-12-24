@@ -13,8 +13,6 @@ import { DeleteTenantSection } from './delete-tenant-section';
 import { SettingsItemContainer } from './settings/settings-item-container';
 import { useReportLoading } from './settings/loading-context';
 
-const ACCOUNT_LINKED_TO_DIFFERENT_USER_ERROR = 'account_already_linked_to_different_user';
-
 export function TenantSettingsClient({
   tenantId,
   authApiUrl,
@@ -81,7 +79,7 @@ export function TenantSettingsClient({
 
   return (
     <main className="flex-1 space-y-6 p-6">
-      {linkError === ACCOUNT_LINKED_TO_DIFFERENT_USER_ERROR && (
+      {linkError === 'account_already_linked_to_different_user' && (
         <div role="alert" className="space-y-2 rounded-lg border border-destructive/50 p-4">
           <p className="flex items-center gap-2 font-medium">
             <TriangleAlert className="size-4" />
