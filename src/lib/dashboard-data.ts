@@ -2,11 +2,11 @@ import 'server-only';
 import { z } from 'zod';
 import { getTenantOverview, listUserTenants } from './api-auth';
 import { listTenantRepositories } from './git-api';
-import { getTenantNpmRepository, tenantNpmRepositorySchema } from './npm-repository';
+import { getTenantNpmRepository, tenantNpmRepositorySchema, type TenantNpmRepository } from './npm-repository';
 import { PackageLinking } from './package-linking';
-import { getTenantSetupCompleted } from './setup-completion';
+import { getTenantSetupCompleted, markTenantSetupCompleted } from './setup-completion';
 import { TenantAccess } from './tenant-access';
-import { installationRepositorySchema, tenantOverviewSchema, tenantSummarySchema, type TenantSummary } from './tenants';
+import { installationRepositorySchema, tenantOverviewSchema, tenantSummarySchema, type TenantOverview, type TenantSummary } from './tenants';
 import { PackageUpdateEvents, liveFeedDataSchema, type LiveFeedData } from './update-events';
 import { WebhookSecrets } from './webhook-secret';
 import { log } from '@karasu-lab/utils/server';
@@ -95,7 +95,39 @@ export class DashboardQueries {
     ]);
     const overview = await this.linking.reconcile({ organizationId: selected.id, userId, overview: loadedOverview, npmRepository });
     const repositories = overview.installation ? await listTenantRepositories(selected.id) : [];
-    return { signedIn: true, tenants, selected, overview, npmRepository, repositories, setupCompleted };
+    return {
+      signedIn: true,
+      tenants,
+      selected,
+      overview,
+      npmRepository,
+      repositories,
+      setupCompleted: await this.completeIfAllStepsDone(selected.id, setupCompleted, overview, npmRepository),
+    };
+  }
+
+  private async completeIfAllStepsDone(
+    organizationId: string,
+    alreadyCompleted: boolean,
+    overview: TenantOverview,
+    npmRepository: TenantNpmRepository | null
+  ): Promise<boolean> {
+    if (alreadyCompleted) return true;
+    const allStepsDone =
+      Boolean(overview.installation) &&
+      Boolean(npmRepository?.npmRepositoryFullName) &&
+      Boolean(npmRepository?.workflowTemplateRepositoryFullName) &&
+      overview.linkedPackages.length > 0;
+    if (!allStepsDone) return false;
+    await markTenantSetupCompleted(organizationId);
+    return true;
+  }
+
+  async setupCompleted(organizationId: string, userId: string): Promise<boolean> {
+    if (await getTenantSetupCompleted(organizationId)) return true;
+    const [loadedOverview, npmRepository] = await Promise.all([getTenantOverview(organizationId, userId), getTenantNpmRepository(organizationId)]);
+    const overview = await this.linking.reconcile({ organizationId, userId, overview: loadedOverview, npmRepository });
+    return this.completeIfAllStepsDone(organizationId, false, overview, npmRepository);
   }
 
   async setup(tenantId?: string): Promise<SetupData> {
