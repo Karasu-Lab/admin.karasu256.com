@@ -1,7 +1,7 @@
 import { log } from '@karasu-lab/utils/server';
 import { DashboardClient } from '@/components/dashboard-client';
 import { listUserTenants } from '@/lib/api-auth';
-import { getTenantSetupCompleted } from '@/lib/setup-completion';
+import { DashboardQueries } from '@/lib/dashboard-data';
 import { TenantAccess } from '@/lib/tenant-access';
 import { PackageUpdateEvents, type LiveFeedData } from '@/lib/update-events';
 
@@ -15,7 +15,7 @@ export default async function Home({ searchParams }: { searchParams?: Promise<{ 
       const tenants = await listUserTenants(userId);
       const selected = tenants.find((tenant) => tenant.id === params.tenant) ?? tenants[0] ?? null;
       if (selected) {
-        initialSetupCompleted = await getTenantSetupCompleted(selected.id);
+        initialSetupCompleted = await new DashboardQueries().setupCompleted(selected.id, userId);
         initialFeed = await new PackageUpdateEvents().liveFeed(selected.id);
       }
     }

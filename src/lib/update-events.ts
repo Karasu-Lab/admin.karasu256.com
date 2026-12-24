@@ -1,5 +1,5 @@
 import 'server-only';
-import { and, desc, eq, ne, notInArray } from 'drizzle-orm';
+import { and, desc, eq, lt, ne, notInArray } from 'drizzle-orm';
 import { z } from 'zod';
 import { packageUpdateEvents } from '@/db/schema';
 import { getDb } from './admin-db';
@@ -69,6 +69,8 @@ type PackageUpdateRow = typeof packageUpdateEvents.$inferSelect;
 export class PackageUpdateEvents {
   retainedFinishedEvents = 50;
   recentEventsLimit = 10;
+  staleAfterMs = 30 * 60 * 1000;
+  staleReason = 'timed_out';
   statuses = packageUpdateStatusSchema().enum;
 
   private toEvent(row: PackageUpdateRow): PackageUpdateEvent {
@@ -130,6 +132,28 @@ export class PackageUpdateEvents {
       .update(packageUpdateEvents)
       .set({ status, reason: reason ?? null, finishedAt: new Date().toISOString() })
       .where(and(eq(packageUpdateEvents.id, id), eq(packageUpdateEvents.organizationId, organizationId)));
+    await this.trimFinished(organizationId);
+  }
+
+  async failStale(organizationId: string): Promise<void> {
+    const db = await getDb();
+    const cutoff = new Date(Date.now() - this.staleAfterMs).toISOString();
+    const stale = await db
+      .update(packageUpdateEvents)
+      .set({ status: this.statuses.failed, reason: this.staleReason, finishedAt: new Date().toISOString() })
+      .where(
+        and(
+          eq(packageUpdateEvents.organizationId, organizationId),
+          eq(packageUpdateEvents.status, this.statuses.processing),
+          lt(packageUpdateEvents.startedAt, cutoff)
+        )
+      )
+      .returning({ id: packageUpdateEvents.id });
+    if (stale.length > 0) await this.trimFinished(organizationId);
+  }
+
+  private async trimFinished(organizationId: string): Promise<void> {
+    const db = await getDb();
     const finishedInOrganization = and(
       eq(packageUpdateEvents.organizationId, organizationId),
       ne(packageUpdateEvents.status, this.statuses.processing)
@@ -153,6 +177,7 @@ export class PackageUpdateEvents {
   }
 
   async liveFeed(organizationId: string): Promise<LiveFeedData> {
+    await this.failStale(organizationId);
     const db = await getDb();
     const processingRows = await db
       .select()
