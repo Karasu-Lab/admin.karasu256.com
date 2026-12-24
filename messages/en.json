@@ -8,11 +8,9 @@
   "LiveFeed": {
     "completed": "Completed",
     "failed": "Failed",
-    "noProcessing": "No packages are being updated",
-    "noRecent": "No packages have been updated yet",
+    "empty": "No packages have been updated yet",
     "processing": "Being updated",
-    "recentTitle": "Recently updated packages",
-    "title": "Live feed"
+    "title": "Package list"
   },
   "Metadata": { "title": "Karasu Lab Admin" },
   "SignInGate": { "message": "Sign in with Karasu Lab to access this site.", "button": "Sign in" },

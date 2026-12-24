@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Package } from 'lucide-react';
-import { Badge, Spinner } from '@karasu-lab/ui';
+import { Check, Package, X } from 'lucide-react';
+import { Spinner } from '@karasu-lab/ui';
 import { getLiveFeedAction } from '@/app/actions/dashboard';
 import type { LiveFeedData, PackageUpdateEvent } from '@/lib/update-events';
 import { SettingsItemContainer, SettingsItemGroup } from './settings/settings-item-container';
@@ -39,68 +39,39 @@ export function LiveFeed({ tenantId, disabled, initialFeed }: { tenantId?: strin
   }, [tenantId, initialFeed]);
 
   const loaded = feed !== null && !disabled;
-  const processing = feed?.processing ?? [];
-  const recent = feed?.recent ?? [];
+  const events = [...(feed?.processing ?? []), ...(feed?.recent ?? [])];
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-3">
-        <p className="text-sm font-medium">{t('processing')}</p>
-        {loaded && processing.length === 0 && <p className="text-sm text-muted-foreground">{t('noProcessing')}</p>}
-        {processing.length > 0 && (
-          <SettingsItemGroup>
-            {processing.map((event) => (
-              <SettingsItemContainer
-                key={event.id}
-                title={event.repositoryFullName}
-                description={`${event.toSha.slice(0, 7)} · ${new Date(event.startedAt).toLocaleString()}`}
-                icon={Package}
-                trailing={<Spinner />}
-              />
-            ))}
-          </SettingsItemGroup>
-        )}
-      </div>
-      <div className="space-y-3">
-        <p className="text-sm font-medium">{t('recentTitle')}</p>
-        {loaded && recent.length === 0 && <p className="text-sm text-muted-foreground">{t('noRecent')}</p>}
-        {recent.length > 0 && (
-          <SettingsItemGroup>
-            {recent.map((event) => (
-              <RecentRow key={event.id} event={event} completedLabel={t('completed')} failedLabel={t('failed')} />
-            ))}
-          </SettingsItemGroup>
-        )}
-      </div>
+    <div className="space-y-3">
+      <p className="text-sm font-medium">{t('title')}</p>
+      {loaded && events.length === 0 && <p className="text-sm text-muted-foreground">{t('empty')}</p>}
+      {events.length > 0 && (
+        <SettingsItemGroup>
+          {events.map((event) => (
+            <SettingsItemContainer
+              key={event.id}
+              title={event.repositoryFullName}
+              description={`${event.toSha.slice(0, 7)} · ${new Date(event.finishedAt ?? event.startedAt).toLocaleString()}`}
+              icon={Package}
+              trailing={<StatusIcon status={event.status} labels={{ processing: t('processing'), completed: t('completed'), failed: t('failed') }} />}
+            />
+          ))}
+        </SettingsItemGroup>
+      )}
     </div>
   );
 }
 
-function RecentRow({
-  event,
-  completedLabel,
-  failedLabel,
-  hasItemAbove,
-  hasItemBelow,
-}: {
-  event: PackageUpdateEvent;
-  completedLabel: string;
-  failedLabel: string;
-  hasItemAbove?: boolean;
-  hasItemBelow?: boolean;
-}) {
+function StatusIcon({ status, labels }: { status: PackageUpdateEvent['status']; labels: Record<PackageUpdateEvent['status'], string> }) {
   return (
-    <SettingsItemContainer
-      hasItemAbove={hasItemAbove}
-      hasItemBelow={hasItemBelow}
-      title={event.repositoryFullName}
-      description={`${event.toSha.slice(0, 7)}${event.finishedAt ? ` · ${new Date(event.finishedAt).toLocaleString()}` : ''}`}
-      icon={Package}
-      trailing={
-        <Badge variant={event.status === 'completed' ? 'default' : 'destructive'}>
-          {event.status === 'completed' ? completedLabel : failedLabel}
-        </Badge>
-      }
-    />
+    <span role="img" aria-label={labels[status]} className="flex size-6 items-center justify-center">
+      {status === 'processing' ? (
+        <Spinner className="size-5 text-orange-500" />
+      ) : status === 'completed' ? (
+        <Check aria-hidden="true" className="size-5 text-green-600" />
+      ) : (
+        <X aria-hidden="true" className="size-5 text-red-600" />
+      )}
+    </span>
   );
 }
