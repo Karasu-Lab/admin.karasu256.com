@@ -3,7 +3,6 @@
   "Dashboard": {
     "loadError": "Failed to load the setup status",
     "noTenants": "No tenants yet. Create your first tenant to get started.",
-    "signInRequired": "Sign in to manage your tenants.",
     "title": "Dashboard"
   },
   "LiveFeed": {
@@ -16,6 +15,7 @@
     "title": "Live feed"
   },
   "Metadata": { "title": "Karasu Lab Admin" },
+  "SignInGate": { "message": "Sign in with Karasu Lab to access this site.", "button": "Sign in" },
   "Navigation": { "dashboard": "Dashboard", "packages": "Packages", "setup": "Setup", "toggleMenu": "Toggle menu" },
   "NpmSetup": {
     "createShort": "Create",

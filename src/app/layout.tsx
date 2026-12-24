@@ -8,6 +8,7 @@ import { Header } from '@/components/header';
 import { LoadingProvider } from '@/components/settings/loading-context';
 import { getClientConfig } from '@/lib/client-config';
 import { NavDrawerProvider, NavSidebar } from '@/components/nav-sidebar';
+import { SignInGate } from '@/components/sign-in-gate';
 import './globals.css';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -40,11 +41,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <TooltipProvider>
                 <LoadingProvider>
                   <NavDrawerProvider>
-                    <Header />
-                    <div className="flex w-full flex-1 flex-row">
-                      <NavSidebar />
-                      <main className="min-w-0 flex-1">{children}</main>
+                    <div inert={!sessionUser} className="flex flex-1 flex-col">
+                      <Header />
+                      <div className="flex w-full flex-1 flex-row">
+                        <NavSidebar />
+                        <main className="min-w-0 flex-1">{children}</main>
+                      </div>
                     </div>
+                    {!sessionUser && <SignInGate />}
                   </NavDrawerProvider>
                 </LoadingProvider>
               </TooltipProvider>

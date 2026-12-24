@@ -67,7 +67,6 @@ export function PackagesClient({ tenantId }: { tenantId?: string }) {
 
   return (
     <main className="flex-1 space-y-6 p-6">
-      {!loading && !signedIn && <p className="text-muted-foreground">{tNpmSetup('noTenant')}</p>}
       {!loading && signedIn && !selected && <p className="text-muted-foreground">{tNpmSetup('noTenant')}</p>}
       {(loading || selected) && (
         <SettingsItemContainer

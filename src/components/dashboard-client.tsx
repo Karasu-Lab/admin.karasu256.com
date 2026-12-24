@@ -52,11 +52,7 @@ export function DashboardClient({
   useReportLoading('dashboard', loading);
 
   if (data && !data.signedIn) {
-    return (
-      <main className="flex-1 p-6">
-        <p className="text-muted-foreground">{t('signInRequired')}</p>
-      </main>
-    );
+    return <main className="flex-1 p-6" />;
   }
 
   const tenants = data?.tenants ?? [];
