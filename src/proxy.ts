@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from 'next/server';
 import { routing } from './i18n/routing';
 
 const LOCALE_COOKIE = 'NEXT_LOCALE';
-const LOCALE_HEADER = 'X-NEXT-INTL-LOCALE';
 
 type SupportedLocale = (typeof routing.locales)[number];
 
@@ -36,7 +35,7 @@ export default function middleware(request: NextRequest) {
   const locale = resolveLocale(request);
 
   const requestHeaders = new Headers(request.headers);
-  requestHeaders.set(LOCALE_HEADER, locale);
+  requestHeaders.set('X-NEXT-INTL-LOCALE', locale);
 
   const response = NextResponse.next({ request: { headers: requestHeaders } });
 
