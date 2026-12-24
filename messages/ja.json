@@ -9,6 +9,9 @@
     "completed": "完了",
     "failed": "失敗",
     "empty": "まだ更新されたパッケージはありません",
+    "next": "次へ",
+    "pagination": "パッケージ一覧のページ",
+    "previous": "前へ",
     "processing": "更新処理中",
     "title": "パッケージ一覧"
   },

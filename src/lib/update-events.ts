@@ -68,7 +68,7 @@ type PackageUpdateRow = typeof packageUpdateEvents.$inferSelect;
 
 export class PackageUpdateEvents {
   retainedFinishedEvents = 50;
-  recentEventsLimit = 10;
+  recentEventsLimit = this.retainedFinishedEvents;
   staleAfterMs = 30 * 60 * 1000;
   staleReason = 'timed_out';
   statuses = packageUpdateStatusSchema().enum;
