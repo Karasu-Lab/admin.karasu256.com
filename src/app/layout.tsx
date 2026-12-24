@@ -7,7 +7,7 @@ import { getSessionUser } from '@karasu-lab/utils/server';
 import { Header } from '@/components/header';
 import { LoadingProvider } from '@/components/settings/loading-context';
 import { getClientConfig } from '@/lib/client-config';
-import { NavSidebar } from '@/components/nav-sidebar';
+import { NavDrawerProvider, NavSidebar } from '@/components/nav-sidebar';
 import './globals.css';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,11 +39,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <PopUpMenuProvider>
               <TooltipProvider>
                 <LoadingProvider>
-                  <Header />
-                  <div className="flex w-full flex-1 flex-col md:flex-row">
-                    <NavSidebar />
-                    <main className="min-w-0 flex-1">{children}</main>
-                  </div>
+                  <NavDrawerProvider>
+                    <Header />
+                    <div className="flex w-full flex-1 flex-row">
+                      <NavSidebar />
+                      <main className="min-w-0 flex-1">{children}</main>
+                    </div>
+                  </NavDrawerProvider>
                 </LoadingProvider>
               </TooltipProvider>
             </PopUpMenuProvider>

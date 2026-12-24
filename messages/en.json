@@ -16,7 +16,7 @@
     "title": "Live feed"
   },
   "Metadata": { "title": "Karasu Lab Admin" },
-  "Navigation": { "dashboard": "Dashboard", "packages": "Packages", "setup": "Setup" },
+  "Navigation": { "dashboard": "Dashboard", "packages": "Packages", "setup": "Setup", "toggleMenu": "Toggle menu" },
   "NpmSetup": {
     "createShort": "Create",
     "overwriteShort": "Overwrite",
