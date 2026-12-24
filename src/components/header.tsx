@@ -1,10 +1,11 @@
 import { getLocale, getTranslations } from 'next-intl/server';
-import { Header as UiHeader, type CountryCode } from '@karasu-lab/ui';
+import type { CountryCode } from '@karasu-lab/ui';
 import { getSessionUser, signOutAction, setLocaleAction } from '@karasu-lab/utils/server';
 import { buildUriWithNext } from '@karasu-lab/utils/uri';
 import { listUserTenants } from '@/lib/api-auth';
 import { getClientConfig } from '@/lib/client-config';
 import type { TenantSummary } from '@/lib/tenants';
+import { HeaderShell } from './header-shell';
 import { HeaderTitle } from './header-title';
 import { TenantAccountMenu } from './tenant-account-menu';
 
@@ -29,7 +30,7 @@ export async function Header() {
   }
 
   return (
-    <UiHeader logo={<HeaderTitle />} locales={localeLabels} currentLocale={currentLocale} onLocaleChange={setLocaleAction}>
+    <HeaderShell logo={<HeaderTitle />} locales={localeLabels} currentLocale={currentLocale} onLocaleChange={setLocaleAction}>
       <TenantAccountMenu
         tenants={tenants}
         authApiUrl={clientConfig.authApiUrl}
@@ -39,6 +40,6 @@ export async function Header() {
         labels={{ signIn: t('signIn'), settings: t('settings'), signOut: t('signOut') }}
         triggerAriaLabel={t('accountMenuLabel')}
       />
-    </UiHeader>
+    </HeaderShell>
   );
 }
