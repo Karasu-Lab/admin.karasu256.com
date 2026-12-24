@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/lib/use-is-mobile';
 
 const DRAWER_ID = 'nav-drawer';
+const DRAWER_WIDTH_PX = 224;
 
 const NavDrawerContext = createContext<{ open: boolean; toggle: () => void } | null>(null);
 
@@ -59,10 +60,16 @@ export function NavSidebar() {
     { href: '/packages', label: t('packages'), icon: Package },
   ] as const;
 
-  if (!open) return null;
-
   return (
-    <nav id={DRAWER_ID} className="sticky top-12 flex h-[calc(100dvh-3rem)] w-56 shrink-0 flex-col gap-1 self-start overflow-y-auto border-r p-3">
+    <motion.div
+      initial={false}
+      animate={{ width: open ? DRAWER_WIDTH_PX : 0 }}
+      transition={reduceMotion ? { duration: 0 } : { duration: 0.25, ease: 'easeOut' }}
+      inert={!open}
+      className="sticky top-12 h-[calc(100dvh-3rem)] shrink-0 self-start overflow-hidden border-r"
+      style={{ borderRightWidth: open ? 1 : 0 }}
+    >
+      <nav id={DRAWER_ID} className="flex h-full flex-col gap-1 overflow-y-auto p-3" style={{ width: DRAWER_WIDTH_PX }}>
       {items.map(({ href, label, icon: Icon }) => {
         const active = pathname === href;
         return (
@@ -88,6 +95,7 @@ export function NavSidebar() {
           </Link>
         );
       })}
-    </nav>
+      </nav>
+    </motion.div>
   );
 }
