@@ -76,9 +76,23 @@ export function LiveFeed({ tenantId, disabled, initialFeed }: { tenantId?: strin
   );
 }
 
-function RecentRow({ event, completedLabel, failedLabel }: { event: PackageUpdateEvent; completedLabel: string; failedLabel: string }) {
+function RecentRow({
+  event,
+  completedLabel,
+  failedLabel,
+  hasItemAbove,
+  hasItemBelow,
+}: {
+  event: PackageUpdateEvent;
+  completedLabel: string;
+  failedLabel: string;
+  hasItemAbove?: boolean;
+  hasItemBelow?: boolean;
+}) {
   return (
     <SettingsItemContainer
+      hasItemAbove={hasItemAbove}
+      hasItemBelow={hasItemBelow}
       title={event.repositoryFullName}
       description={`${event.toSha.slice(0, 7)}${event.finishedAt ? ` · ${new Date(event.finishedAt).toLocaleString()}` : ''}`}
       icon={Package}
