@@ -8,8 +8,6 @@ import { Checkbox, RadioGroupItem } from '@karasu-lab/ui';
 import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/lib/use-is-mobile';
 
-const DEFAULT_ICON_BACKGROUND_COLOR = '#8e8e93';
-
 export interface SettingsItemNestedItemData {
   key: string;
   title: string;
@@ -34,6 +32,7 @@ export interface SettingsItemContainerProps {
   iconNode?: React.ReactNode;
   iconBadge?: React.ReactNode;
   iconBackgroundColor?: string;
+  iconTone?: 'destructive';
   arrowIcon?: LucideIcon;
   href?: string;
   onClick?: () => void | Promise<void>;
@@ -109,7 +108,8 @@ export function SettingsItemContainer({
   iconImageSrc,
   iconNode,
   iconBadge,
-  iconBackgroundColor = DEFAULT_ICON_BACKGROUND_COLOR,
+  iconBackgroundColor,
+  iconTone,
   arrowIcon: ArrowIcon = ChevronRight,
   href,
   onClick,
@@ -200,13 +200,19 @@ export function SettingsItemContainer({
       <div className={cn('flex gap-3', children !== undefined ? 'items-start' : 'items-center')}>
         {(Icon !== null || iconImageSrc !== undefined || iconNode !== undefined) && (
           <span aria-hidden="true" className="pointer-events-none relative shrink-0">
-            <span className="flex size-8 items-center justify-center overflow-hidden rounded-md" style={{ backgroundColor: iconBackgroundColor }}>
+            <span
+              className={cn(
+                'flex size-8 items-center justify-center overflow-hidden rounded-md',
+                iconTone === 'destructive' ? 'bg-destructive text-white' : iconBackgroundColor ? 'text-white' : 'bg-muted text-foreground'
+              )}
+              style={iconTone === 'destructive' ? undefined : { backgroundColor: iconBackgroundColor }}
+            >
               {iconImageSrc ? (
                 <img src={iconImageSrc} alt="" className="size-full object-cover" />
               ) : iconNode !== undefined ? (
-                <span className="flex items-center justify-center text-white">{iconNode}</span>
+                <span className="flex items-center justify-center">{iconNode}</span>
               ) : Icon !== null ? (
-                <Icon className="size-4.5 text-white" />
+                <Icon className="size-4.5" />
               ) : null}
             </span>
             {iconBadge !== undefined && (

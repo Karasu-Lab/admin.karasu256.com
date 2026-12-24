@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { Badge, Button, Card, CardContent, CardHeader, CardTitle, Spinner, toast } from '@karasu-lab/ui';
-import { ArrowRight, Check, Settings } from 'lucide-react';
+import { Button, Card, CardContent, CardHeader, CardTitle, Spinner, toast } from '@karasu-lab/ui';
+import { Check, Settings } from 'lucide-react';
 import { getDashboardDataAction } from '@/app/actions/dashboard';
 import { markSetupCompletedAction } from '@/app/actions/tenant';
 import type { DashboardData } from '@/lib/dashboard-data';
@@ -142,7 +142,7 @@ export function DashboardClient({
             <div className="flex flex-wrap items-center gap-3">
               <CardTitle>
                 {tOnboarding('title')}
-                {selected ? ` — ${selected.name}` : ''}
+                {selected ? ` (${selected.name})` : ''}
               </CardTitle>
               {!loading && settingsHref && (
                 <Button variant="outline" className="ml-auto" render={<Link href={settingsHref} />}>
@@ -152,30 +152,40 @@ export function DashboardClient({
               )}
             </div>
           </CardHeader>
-          <CardContent className="space-y-3">
-            {steps.map((step, index) => (
-              <div key={step.title} className="flex flex-wrap items-center gap-3 rounded-md border p-3">
-                {!loading && (
-                  <Badge variant={step.done ? 'default' : 'secondary'}>{step.done ? tOnboarding('completed') : tOnboarding('notCompleted')}</Badge>
-                )}
-                <div className="min-w-0">
-                  <p className="font-medium">{step.title}</p>
-                  <p className="text-sm text-muted-foreground">{step.description}</p>
-                </div>
-                {!loading && !step.done && step.href && (
-                  <Button variant="outline" className="ml-auto" render={<Link href={step.href} />}>
-                    <ArrowRight />
-                    {step.hrefLabel}
-                  </Button>
-                )}
-                {!loading && index === steps.length - 1 && (
-                  <Button className={!step.done && step.href ? undefined : 'ml-auto'} disabled={!allStepsDone || marking} onClick={markCompleted}>
-                    {marking ? <Spinner /> : <Check />}
-                    {tOnboarding('markCompletedShort')}
-                  </Button>
-                )}
-              </div>
-            ))}
+          <CardContent>
+            <ol className="divide-y">
+              {steps.map((step, index) => (
+                <li key={step.title} className="flex flex-wrap items-center gap-3 py-3 first:pt-0 last:pb-0">
+                  {!loading && (
+                    <span
+                      className={
+                        step.done
+                          ? 'flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground'
+                          : 'size-6 shrink-0 rounded-full border-2 border-muted-foreground/40'
+                      }
+                    >
+                      {step.done && <Check aria-hidden="true" className="size-3.5" />}
+                      <span className="sr-only">{step.done ? tOnboarding('completed') : tOnboarding('notCompleted')}</span>
+                    </span>
+                  )}
+                  <div className="min-w-0">
+                    <p className="font-medium">{step.title}</p>
+                    <p className="text-sm text-muted-foreground">{step.description}</p>
+                  </div>
+                  {!loading && !step.done && step.href && (
+                    <Button variant="outline" className="ml-auto" render={<Link href={step.href} />}>
+                      {step.hrefLabel}
+                    </Button>
+                  )}
+                  {!loading && index === steps.length - 1 && (
+                    <Button className={!step.done && step.href ? undefined : 'ml-auto'} disabled={!allStepsDone || marking} onClick={markCompleted}>
+                      {marking ? <Spinner /> : <Check />}
+                      {tOnboarding('markCompletedShort')}
+                    </Button>
+                  )}
+                </li>
+              ))}
+            </ol>
           </CardContent>
         </Card>
       )}

@@ -107,7 +107,6 @@ export function TenantSettingsClient({
                   : undefined
             }
             icon={Bot}
-            iconBackgroundColor="#5856d6"
             trailing={overview?.installation?.suspended ? <Badge variant="secondary">{t('suspended')}</Badge> : undefined}
           >
             {overview?.installation ? (
@@ -148,7 +147,6 @@ export function TenantSettingsClient({
             title={t('npm')}
             description={!npmRepository?.npmRepositoryFullName && !loading ? t('notConfigured') : undefined}
             icon={Package}
-            iconBackgroundColor="#cb3837"
           >
             {npmRepository?.npmRepositoryFullName ? (
               <div className="space-y-2">

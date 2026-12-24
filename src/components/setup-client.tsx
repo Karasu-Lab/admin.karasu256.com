@@ -62,7 +62,6 @@ export function SetupClient({ tenantId }: { tenantId?: string }) {
           title={tNpmSetup('alreadyDone')}
           description={`${npmRepository?.npmRepositoryFullName ?? ''} · ${npmRepository?.workflowTemplateRepositoryFullName ?? ''}`}
           icon={PackageCheck}
-          iconBackgroundColor="#34c759"
         >
           <div className="space-y-3">
             <Button variant="destructive" onClick={() => setUnlinkConfirmOpen(true)}>
@@ -111,7 +110,6 @@ export function SetupClient({ tenantId }: { tenantId?: string }) {
             onRefresh={load}
             startSetup={({ organizationId, repositoryName }) => startNpmRepositorySetupAction({ organizationId, npmRepositoryName: repositoryName })}
             icon={Package}
-            iconBackgroundColor="#cb3837"
           />
           <RepositorySetupForm
             title={tNpmSetup('templateTitle')}
@@ -129,7 +127,6 @@ export function SetupClient({ tenantId }: { tenantId?: string }) {
               startTemplateRepositorySetupAction({ organizationId, templateRepositoryName: repositoryName })
             }
             icon={Workflow}
-            iconBackgroundColor="#6e5494"
           />
         </>
       )}
