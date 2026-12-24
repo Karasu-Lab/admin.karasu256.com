@@ -8,11 +8,9 @@
   "LiveFeed": {
     "completed": "完了",
     "failed": "失敗",
-    "noProcessing": "更新中のパッケージはありません",
-    "noRecent": "まだ更新されたパッケージはありません",
+    "empty": "まだ更新されたパッケージはありません",
     "processing": "更新処理中",
-    "recentTitle": "最近更新したパッケージ",
-    "title": "実況"
+    "title": "パッケージ一覧"
   },
   "Metadata": { "title": "Karasu Lab 管理" },
   "SignInGate": { "message": "アクセスするにはKarasu Labでサインインしてください。", "button": "サインインする" },
