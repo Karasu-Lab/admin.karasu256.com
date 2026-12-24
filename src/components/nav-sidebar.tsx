@@ -68,15 +68,6 @@ export function NavSidebar() {
     if (isMobile) close();
   }, [pathname]);
 
-  useEffect(() => {
-    if (!isMobile || !open) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') close();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isMobile, open]);
-
   const links = items.map(({ href, label, icon: Icon }) => {
     const active = pathname === href;
     return (
