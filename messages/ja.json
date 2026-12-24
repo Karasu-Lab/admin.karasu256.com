@@ -16,7 +16,7 @@
     "title": "実況"
   },
   "Metadata": { "title": "Karasu Lab 管理" },
-  "Navigation": { "dashboard": "ダッシュボード", "packages": "パッケージ一覧", "setup": "セットアップ" },
+  "Navigation": { "dashboard": "ダッシュボード", "packages": "パッケージ一覧", "setup": "セットアップ", "toggleMenu": "メニューを開閉" },
   "NpmSetup": {
     "createShort": "作成",
     "overwriteShort": "上書き",

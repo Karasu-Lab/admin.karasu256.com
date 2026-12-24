@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Spinner } from '@karasu-lab/ui';
+import { NavDrawerToggle } from './nav-sidebar';
 import { useIsLoading } from './settings/loading-context';
 
 export function HeaderTitle() {
@@ -26,6 +27,7 @@ export function HeaderTitle() {
 
   return (
     <span className="flex items-center gap-2">
+      <NavDrawerToggle />
       <span className="truncate">{title}</span>
       {isLoading && <Spinner className="size-4 shrink-0" />}
     </span>
